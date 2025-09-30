@@ -33,3 +33,17 @@ print(classification_report(y_test, y_pred))
 os.makedirs("logs", exist_ok=True)
 pd.DataFrame([{"accuracy": acc}]).to_csv("logs/metrics.csv", index=False)
 print("Metrics saved to logs/metrics.csv")
+
+# --- Save model + vectorizer ---
+from pathlib import Path
+import joblib
+
+BASE_DIR = Path(__file__).resolve().parents[1]
+MODEL_DIR = BASE_DIR / "models"
+MODEL_DIR.mkdir(exist_ok=True)
+
+joblib.dump(clf, MODEL_DIR / "model.pkl")
+joblib.dump(vec, MODEL_DIR / "vectorizer.pkl")
+
+print(f"Model + vectorizer saved to: {MODEL_DIR}")
+
