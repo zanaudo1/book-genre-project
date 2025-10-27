@@ -11,3 +11,7 @@ train:
 	python src/classify.py
 
 all: get-data scrape clean train
+
+
+summarize:
+	python src/summarize.py
